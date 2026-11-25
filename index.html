@@ -5,13 +5,67 @@
   <meta http-equiv="X-UA-Compatible" content="IE=Edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>HTML</title>
+  <title>MIZCYR | Web Developer & Digital Solutions</title>
   
   <!-- HTML -->
   
 
+  <meta name="description" content="MIZCYR Digital Solutions — responsive websites, web experiences and practical digital solutions built with care.">
   <!-- Custom Styles -->
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Portfolio additions: project categories and expanded pricing catalogue */
+    #projects .project-category { margin: 2.2rem 0 1rem; }
+    #projects .project-category-heading {
+      display:flex; align-items:center; gap:.8rem; margin:0 0 1rem;
+      color:var(--text-color, #eaf2ff); font-size:1rem; letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    #projects .project-category-heading::after {
+      content:""; height:1px; flex:1; background:linear-gradient(90deg, rgba(67,150,255,.55), transparent);
+    }
+    #projects .project-category-heading span {
+      color:var(--primary-color, #58a6ff); font-size:.72rem; letter-spacing:.08em;
+    }
+    #projects .project-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:1.1rem; }
+    #projects .project-card { height:100%; }
+    #projects .project-type { display:inline-block; }
+    #projects .project-tech { display:flex; flex-wrap:wrap; gap:.4rem; }
+    #projects .project-note-extra { margin:1.4rem auto 0; max-width:850px; line-height:1.7; text-align:center; }
+
+    #pricing .pricing-intro { line-height:1.75; }
+    #pricing .pricing-catalogue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:1rem; margin:1.5rem 0 2rem; }
+    #pricing .package-card, #pricing .service-card, #pricing .comparison-wrap, #pricing .payment-steps-wrap, #pricing .pricing-notice {
+      border:1px solid rgba(100,160,255,.2); border-radius:14px; padding:1.15rem;
+      background:rgba(12,25,48,.55); min-width:0;
+    }
+    #pricing .package-card.featured { border-color:rgba(75,160,255,.75); box-shadow:0 0 22px rgba(45,125,235,.12); }
+    #pricing .package-kicker { display:block; color:#72b5ff; font-size:.7rem; letter-spacing:.13em; margin-bottom:.55rem; }
+    #pricing .package-card h3, #pricing .service-card h4 { margin:.2rem 0 .55rem; }
+    #pricing .package-price { display:block; color:#fff; font-size:1.25rem; font-weight:800; margin:.65rem 0; }
+    #pricing .package-card p, #pricing .service-card p, #pricing .pricing-notice p { line-height:1.65; }
+    #pricing .package-status { display:inline-block; border:1px solid rgba(91,190,145,.35); color:#79d9aa; border-radius:30px; padding:.25rem .55rem; font-size:.68rem; margin-top:.4rem; }
+    #pricing .package-status.planned { color:#ffc978; border-color:rgba(255,190,90,.35); }
+    #pricing .pricing-subtitle { margin:2rem 0 .8rem; font-size:1.1rem; }
+    #pricing .comparison-wrap { overflow-x:auto; margin:1rem 0 1.5rem; }
+    #pricing .package-comparison { width:100%; border-collapse:collapse; min-width:590px; }
+    #pricing .package-comparison th, #pricing .package-comparison td { padding:.75rem .65rem; border-bottom:1px solid rgba(130,165,210,.16); text-align:center; }
+    #pricing .package-comparison th:first-child, #pricing .package-comparison td:first-child { text-align:left; }
+    #pricing .package-comparison th { color:#8fc4ff; font-size:.78rem; }
+    #pricing .comparison-note { font-size:.82rem; opacity:.8; margin:.8rem 0 0; }
+    #pricing .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:.8rem; }
+    #pricing .service-card h4 { font-size:.95rem; }
+    #pricing .service-price { color:#8fc4ff; font-weight:800; }
+    #pricing .payment-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:.8rem; }
+    #pricing .payment-step { border-left:2px solid #58a6ff; padding:.75rem; background:rgba(40,95,160,.1); border-radius:0 10px 10px 0; }
+    #pricing .payment-step strong { display:block; color:#8fc4ff; font-size:1.1rem; margin-bottom:.3rem; }
+    #pricing .pricing-notice { margin-top:1.2rem; }
+    #pricing .pricing-notice ul { padding-left:1.2rem; line-height:1.8; }
+    @media(max-width:600px) {
+      #pricing .package-card, #pricing .service-card { padding:1rem; }
+      #pricing .range-heading { gap:.5rem; flex-wrap:wrap; }
+    }
+  </style>
 </head>
 
 <body>
@@ -211,554 +265,308 @@ APPLY FOR A WEBSITE
 
     <div class="projects-header">
         <span class="projects-tag">&lt;PROJECTS /&gt;</span>
-
         <h2>My <span>Projects</span></h2>
-
         <p>
-            Real projects I've built while learning, experimenting,
-            debugging, and improving my development skills.
+            A collection of independent builds, practical experiments and concept demos
+            created to apply my skills and explore real-world website experiences.
         </p>
     </div>
 
-
-    <div class="projects-grid">
-
-        <!-- Junior Ministries -->
-        <article class="project-card">
-
-            <div class="project-number">01</div>
-
-            <div class="project-icon">
-                &lt;/&gt;
-            </div>
-
-            <div class="project-info">
-
-                <span class="project-type">
-                    WEB DEVELOPMENT
-                </span>
-
-                <h3>Junior Ministries</h3>
-
-                <p>
-                    A responsive website built to provide information,
-                    resources, announcements, and useful content for
-                    Junior Ministries.
-                </p>
-
-                <div class="project-tech">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
+    <div class="project-category">
+        <h3 class="project-category-heading">Church &amp; Community <span>02 PROJECTS</span></h3>
+        <div class="project-grid">
+            <article class="project-card">
+                <div class="project-number">01</div>
+                <div class="project-icon">&lt;/&gt;</div>
+                <div class="project-info">
+                    <span class="project-type">COMMUNITY WEBSITE</span>
+                    <h3>Junior Ministries</h3>
+                    <p>A responsive website designed to provide information, resources, announcements and useful content for Junior Ministries.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://mwanzamishcoolunpassed-boop.github.io/Junior-ministries-/" target="_blank" rel="noopener noreferrer" class="project-btn">View Project <span>↗</span></a>
                 </div>
-
-                <a
-                    href="https://mwanzamishcoolunpassed-boop.github.io/Junior-ministries-/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-btn"
-                >
-                    View Project
-                    <span>↗</span>
-                </a>
-
-            </div>
-
-        </article>
-
-
-        <!-- Calculator -->
-        <article class="project-card">
-
-            <div class="project-number">02</div>
-
-            <div class="project-icon">
-                01
-            </div>
-
-            <div class="project-info">
-
-                <span class="project-type">
-                    JAVASCRIPT PROJECT
-                </span>
-
-                <h3>Calculator</h3>
-
-                <p>
-                    A functional calculator project focused on JavaScript
-                    logic, user interaction, DOM manipulation, and
-                    responsive interface design.
-                </p>
-
-                <div class="project-tech">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
+            </article>
+            <article class="project-card">
+                <div class="project-number">02</div>
+                <div class="project-icon">AJM</div>
+                <div class="project-info">
+                    <span class="project-type">CHURCH &amp; COMMUNITY PLATFORM</span>
+                    <h3>AJM AMOR</h3>
+                    <p>A digital hub concept for Adventist Junior Ministries, bringing club information, resources, honours, events and useful links into one place.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://mwanzamishcoolunpassed-boop.github.io/Adventist-junior-amor-/" target="_blank" rel="noopener noreferrer" class="project-btn">View Project <span>↗</span></a>
                 </div>
-
-                <a
-                    href="https://mwanzamishcoolunpassed-boop.github.io/calculator-/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="project-btn"
-                >
-                    View Project
-                    <span>↗</span>
-                </a>
-
-            </div>
-
-        </article>
-
+            </article>
+        </div>
     </div>
-<p id="project-note">
-    A selection of projects I've independently built to apply my
-    skills, experiment with new ideas, and solve practical problems.
-    <strong>These do not include client work.</strong>
-</p>
-</section>
 
+    <div class="project-category">
+        <h3 class="project-category-heading">Independent Projects <span>01 PROJECT</span></h3>
+        <div class="project-grid">
+            <article class="project-card">
+                <div class="project-number">03</div>
+                <div class="project-icon">01</div>
+                <div class="project-info">
+                    <span class="project-type">JAVASCRIPT PROJECT</span>
+                    <h3>Calculator</h3>
+                    <p>A functional calculator focused on JavaScript logic, user interaction, DOM manipulation and responsive interface design.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://mwanzamishcoolunpassed-boop.github.io/calculator-/" target="_blank" rel="noopener noreferrer" class="project-btn">View Project <span>↗</span></a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="project-category">
+        <h3 class="project-category-heading">Real Estate <span>01 PROJECT</span></h3>
+        <div class="project-grid">
+            <article class="project-card">
+                <div class="project-number">04</div>
+                <div class="project-icon">⌂</div>
+                <div class="project-info">
+                    <span class="project-type">BUSINESS WEBSITE DEMO</span>
+                    <h3>Real Estate Agent</h3>
+                    <p>A real estate website concept for presenting property listings, agency information and enquiry details in one accessible place.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://mwanzamishcoolunpassed-boop.github.io/REAL-ESTATE-Agent-DEMo-/" target="_blank" rel="noopener noreferrer" class="project-btn">View Project <span>↗</span></a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="project-category">
+        <h3 class="project-category-heading">Beauty &amp; Personal Care <span>02 PROJECTS</span></h3>
+        <div class="project-grid">
+            <article class="project-card">
+                <div class="project-number">05</div>
+                <div class="project-icon">✦</div>
+                <div class="project-info">
+                    <span class="project-type">BUSINESS WEBSITE DEMO</span>
+                    <h3>Salon Demo</h3>
+                    <p>A salon website concept for showcasing services, presenting the brand and making business contact information easier to find.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://mwanzamishcoolunpassed-boop.github.io/Salon-demo/" target="_blank" rel="noopener noreferrer" class="project-btn">View Project <span>↗</span></a>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-number">06</div>
+                <div class="project-icon">✂</div>
+                <div class="project-info">
+                    <span class="project-type">BUSINESS WEBSITE DEMO</span>
+                    <h3>Barbershop Demo</h3>
+                    <p>A barbershop website concept that brings services, business details and customer contact options together in a clear online presence.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://mwanzamishcoolunpassed-boop.github.io/BABERSHOP-DEMO-website-/" target="_blank" rel="noopener noreferrer" class="project-btn">View Project <span>↗</span></a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="project-category">
+        <h3 class="project-category-heading">Retail &amp; Product Showcases <span>02 PROJECTS</span></h3>
+        <div class="project-grid">
+            <article class="project-card">
+                <div class="project-number">07</div>
+                <div class="project-icon">＋</div>
+                <div class="project-info">
+                    <span class="project-type">RETAIL WEBSITE DEMO</span>
+                    <h3>Drugstore Demo</h3>
+                    <p>A retail website concept for organising product information, helping visitors explore a catalogue and find business contact details.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://mwanzamishcoolunpassed-boop.github.io/DRUGSTORE-DEMo/" target="_blank" rel="noopener noreferrer" class="project-btn">View Project <span>↗</span></a>
+                </div>
+            </article>
+            <article class="project-card">
+                <div class="project-number">08</div>
+                <div class="project-icon">◇</div>
+                <div class="project-info">
+                    <span class="project-type">PRODUCT SHOWCASE DEMO</span>
+                    <h3>Accessory Demo</h3>
+                    <p>A product showcase concept that presents accessories and collections in a more organised, browsable online format.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    <a href="https://mwanzamishcoolunpassed-boop.github.io/Accessory-demo/" target="_blank" rel="noopener noreferrer" class="project-btn">View Project <span>↗</span></a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <p id="project-note" class="project-note-extra">
+        These projects represent independent development work and concept demonstrations.
+        Demo projects are examples of possible website experiences, not claims of completed client contracts.
+    </p>
+</section>
 
 <section id="pricing" class="pricing-section page-section">
-
     <div class="pricing-header">
-
         <span class="pricing-tag">&lt;PRICING /&gt;</span>
-
-        <h2>
-            Website <span>Pricing</span>
-        </h2>
-
-        <p>
-            Professional static websites starting from K700.
-            The final price depends on the scope, design and features
-            required for the website.
-        </p>
-
+        <h2>Website <span>Pricing</span></h2>
+        <p>Clear starting ranges for different website scopes. Every project is quoted after its pages, design direction, content and required features are discussed.</p>
     </div>
-
-
-    <!-- CURRENT OFFER -->
 
     <div class="pricing-terminal">
-
         <div class="terminal-top">
-
-            <span class="terminal-dot"></span>
-            <span class="terminal-dot"></span>
-            <span class="terminal-dot"></span>
-
-            <span class="terminal-path">
-                MIZCYR://CURRENT-OFFER
-            </span>
-
+            <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+            <span class="terminal-path">MIZCYR://SERVICE-PRICING</span>
         </div>
-
-
         <div class="terminal-body">
-
-            <span class="code-comment">
-                // STATIC WEBSITE OFFER — SEPTEMBER 2026
-            </span>
-
-
+            <span class="code-comment">// WEBSITE PACKAGES — ZAMBIAN KWACHA (ZMW)</span>
             <div class="price-main">
+                <span class="price-label">WEBSITE PROJECTS START FROM</span>
+                <strong>K700 <i>→</i> K8,000+</strong>
+            </div>
+            <p class="pricing-intro">The ranges below are starting estimates, not automatic fixed quotes. The final price depends on the actual requirements and agreed scope.</p>
 
-                <span class="price-label">
-                    STARTING RANGE
-                </span>
-
-                <strong>
-                    K700 <i>→</i> K1,000
-                </strong>
-
+            <h3 class="pricing-subtitle">Website packages</h3>
+            <div class="pricing-catalogue">
+                <article class="package-card">
+                    <span class="package-kicker">01 / STARTER</span>
+                    <h3>Landing Page</h3>
+                    <span class="package-price">K700 – K1,000</span>
+                    <p>A focused single-page website for a service, campaign, product or business introduction.</p>
+                    <span class="package-status">Currently available</span>
+                </article>
+                <article class="package-card">
+                    <span class="package-kicker">02 / ESSENTIAL</span>
+                    <h3>Basic Business Website</h3>
+                    <span class="package-price">K1,500 – K2,000</span>
+                    <p>A straightforward multi-section or small-page website with business information, services and contact details.</p>
+                    <span class="package-status">Currently available</span>
+                </article>
+                <article class="package-card featured">
+                    <span class="package-kicker">03 / STANDARD</span>
+                    <h3>Standard Business Website</h3>
+                    <span class="package-price">K2,000 – K3,000</span>
+                    <p>A more complete business presence with multiple pages, tailored layouts and useful visitor interactions.</p>
+                    <span class="package-status">Currently available</span>
+                </article>
+                <article class="package-card">
+                    <span class="package-kicker">04 / PROFESSIONAL</span>
+                    <h3>Professional Website</h3>
+                    <span class="package-price">K3,500 – K5,000</span>
+                    <p>A polished custom website with richer UI/UX, expanded content structure and more detailed frontend features.</p>
+                    <span class="package-status">Currently available</span>
+                </article>
+                <article class="package-card">
+                    <span class="package-kicker">05 / PREMIUM</span>
+                    <h3>Premium Website</h3>
+                    <span class="package-price">K5,000 – K8,000+</span>
+                    <p>A larger, highly customised website with advanced presentation, detailed page layouts and a broader feature scope.</p>
+                    <span class="package-status">Scope assessment required</span>
+                </article>
+                <article class="package-card">
+                    <span class="package-kicker">06 / COMMERCE</span>
+                    <h3>E-commerce Website</h3>
+                    <span class="package-price">K5,000 – K10,000+</span>
+                    <p>Indicative estimate for an online store with product browsing and commerce workflows. Backend, payments and integrations require a separate technical assessment.</p>
+                    <span class="package-status planned">Planned / subject to availability</span>
+                </article>
+                <article class="package-card">
+                    <span class="package-kicker">07 / CUSTOM BUILD</span>
+                    <h3>Custom Web Application</h3>
+                    <span class="package-price">K8,000 – K20,000+</span>
+                    <p>Indicative estimate for bespoke application requirements such as accounts, databases, dashboards and custom workflows.</p>
+                    <span class="package-status planned">Planned / subject to availability</span>
+                </article>
             </div>
 
-
-            <p class="pricing-intro">
-
-                I currently focus on building professional,
-                responsive static websites. Different website
-                types can fall within this range depending on
-                the amount of design, pages, content and
-                functionality required.
-
-            </p>
-
-
-            <!-- WEBSITE TYPES -->
-
+            <h3 class="pricing-subtitle">Examples of website types</h3>
             <div class="pricing-types">
-
-
-                <article class="price-node">
-
-                    <span class="node-number">01</span>
-
-                    <h3>PERSONAL PORTFOLIO</h3>
-
-                    <p>
-                        A professional online presence for
-                        developers, designers, students,
-                        creators and professionals.
-                    </p>
-
-                    <span class="node-use">
-                        PERSONAL • PROFESSIONAL
-                    </span>
-
-                </article>
-
-
-
-                <article class="price-node">
-
-                    <span class="node-number">02</span>
-
-                    <h3>BUSINESS WEBSITE</h3>
-
-                    <p>
-                        A responsive website for businesses
-                        that want customers to discover their
-                        services, products and contact details online.
-                    </p>
-
-                    <span class="node-use">
-                        BUSINESS • SERVICES
-                    </span>
-
-                </article>
-
-
-
-                <article class="price-node">
-
-                    <span class="node-number">03</span>
-
-                    <h3>PROFESSIONAL SHOWCASE</h3>
-
-                    <p>
-                        A polished website focused on presenting
-                        a brand, service, work, projects or
-                        professional identity.
-                    </p>
-
-                    <span class="node-use">
-                        BRAND • SHOWCASE
-                    </span>
-
-                </article>
-
-
-
-                <article class="price-node">
-
-                    <span class="node-number">04</span>
-
-                    <h3>LANDING PAGE</h3>
-
-                    <p>
-                        A focused single-page website designed
-                        to present an offer, service, campaign,
-                        product or specific message.
-                    </p>
-
-                    <span class="node-use">
-                        CAMPAIGNS • PRODUCTS
-                    </span>
-
-                </article>
-
-
-
-                <article class="price-node">
-
-                    <span class="node-number">05</span>
-
-                    <h3>CHURCH WEBSITE</h3>
-
-                    <p>
-                        A modern online presence for churches
-                        to share information, services,
-                        ministries, events and contact details.
-                    </p>
-
-                    <span class="node-use">
-                        CHURCH • MINISTRY
-                    </span>
-
-                </article>
-
-
-
-                <article class="price-node">
-
-                    <span class="node-number">06</span>
-
-                    <h3>SCHOOL / ORGANISATION</h3>
-
-                    <p>
-                        An informational website for schools,
-                        organisations and communities to
-                        present important information online.
-                    </p>
-
-                    <span class="node-use">
-                        SCHOOL • ORGANISATION
-                    </span>
-
-                </article>
-
-
-
-                <article class="price-node">
-
-                    <span class="node-number">07</span>
-
-                    <h3>PRODUCT SHOWCASE</h3>
-
-                    <p>
-                        Display products, accessories,
-                        services or collections online without
-                        requiring a full e-commerce system.
-                    </p>
-
-                    <span class="node-use">
-                        PRODUCTS • CATALOGUE
-                    </span>
-
-                </article>
-
-
-
-                <article class="price-node">
-
-                    <span class="node-number">08</span>
-
-                    <h3>CREATIVE / CUSTOM SITE</h3>
-
-                    <p>
-                        A custom static website built around
-                        a specific visual direction, brand or
-                        presentation requirement.
-                    </p>
-
-                    <span class="node-use">
-                        CUSTOM • UI/UX
-                    </span>
-
-                </article>
-
-
+                <article class="price-node"><span class="node-number">01</span><h3>PERSONAL PORTFOLIO</h3><p>A professional online presence for developers, designers, students, creators and professionals.</p><span class="node-use">PERSONAL • PROFESSIONAL</span></article>
+                <article class="price-node"><span class="node-number">02</span><h3>BUSINESS WEBSITE</h3><p>Present business services, products, operating information and contact details online.</p><span class="node-use">BUSINESS • SERVICES</span></article>
+                <article class="price-node"><span class="node-number">03</span><h3>CHURCH / MINISTRY</h3><p>Share ministry information, events, announcements, resources and contact details.</p><span class="node-use">CHURCH • COMMUNITY</span></article>
+                <article class="price-node"><span class="node-number">04</span><h3>SCHOOL / ORGANISATION</h3><p>Organise important information and resources for schools, organisations and communities.</p><span class="node-use">SCHOOL • ORGANISATION</span></article>
+                <article class="price-node"><span class="node-number">05</span><h3>PRODUCT SHOWCASE</h3><p>Display products, accessories or collections without requiring a full online store.</p><span class="node-use">PRODUCTS • CATALOGUE</span></article>
+                <article class="price-node"><span class="node-number">06</span><h3>REAL ESTATE</h3><p>Present property listings, agency information and enquiry options in one place.</p><span class="node-use">PROPERTY • AGENCY</span></article>
             </div>
-
-
-            <!-- HOW PRICE IS CALCULATED -->
 
             <div class="pricing-calculation">
-
-                <span class="code-comment">
-                    // HOW THE FINAL PRICE IS DETERMINED
-                </span>
-
-
-                <div class="pricing-equation">
-
-                    <span>BASE WEBSITE</span>
-
-                    <b>+</b>
-
-                    <span>PAGES</span>
-
-                    <b>+</b>
-
-                    <span>UI / UX</span>
-
-                    <b>+</b>
-
-                    <span>FEATURES</span>
-
-                    <b>+</b>
-
-                    <span>COMPLEXITY</span>
-
-                    <b>=</b>
-
-                    <strong>
-                        FINAL PRICE
-                    </strong>
-
-                </div>
-
-
+                <span class="code-comment">// HOW THE FINAL PRICE IS DETERMINED</span>
+                <div class="pricing-equation"><span>BASE WEBSITE</span><b>+</b><span>PAGES</span><b>+</b><span>UI / UX</span><b>+</b><span>FEATURES</span><b>+</b><span>COMPLEXITY</span><b>=</b><strong>FINAL PRICE</strong></div>
                 <div class="price-breakdown">
-
-                    <div>
-                        <span>01</span>
-                        <strong>BASE</strong>
-                        <p>
-                            The starting point for a
-                            straightforward static website.
-                        </p>
-                    </div>
-
-
-                    <div>
-                        <span>02</span>
-                        <strong>SCOPE</strong>
-                        <p>
-                            Number of pages, sections and
-                            amount of content required.
-                        </p>
-                    </div>
-
-
-                    <div>
-                        <span>03</span>
-                        <strong>DESIGN</strong>
-                        <p>
-                            Custom UI/UX, layouts, responsive
-                            behaviour and visual detail.
-                        </p>
-                    </div>
-
-
-                    <div>
-                        <span>04</span>
-                        <strong>FEATURES</strong>
-                        <p>
-                            Forms, interactions, animations,
-                            galleries and other frontend features.
-                        </p>
-                    </div>
-
+                    <div><span>01</span><strong>BASE</strong><p>The starting point for the selected website package.</p></div>
+                    <div><span>02</span><strong>SCOPE</strong><p>Number of pages, sections, content and required layouts.</p></div>
+                    <div><span>03</span><strong>DESIGN</strong><p>Custom UI/UX, responsive behaviour and visual detail.</p></div>
+                    <div><span>04</span><strong>FEATURES</strong><p>Forms, interactions, galleries, animations and integrations.</p></div>
                 </div>
-
             </div>
 
+            <h3 class="pricing-subtitle">Package feature guide</h3>
+            <div class="comparison-wrap">
+                <table class="package-comparison">
+                    <thead><tr><th>Feature</th><th>Basic</th><th>Standard</th><th>Professional</th><th>Premium</th></tr></thead>
+                    <tbody>
+                        <tr><td>Responsive design</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>Custom UI design</td><td>Basic</td><td>✓</td><td>✓</td><td>Advanced</td></tr>
+                        <tr><td>Multiple pages</td><td>Limited</td><td>✓</td><td>✓</td><td>Expanded</td></tr>
+                        <tr><td>WhatsApp contact link</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                        <tr><td>Contact form</td><td>—</td><td>Optional</td><td>Optional</td><td>Scoped</td></tr>
+                        <tr><td>Google Maps</td><td>—</td><td>Optional</td><td>Optional</td><td>Scoped</td></tr>
+                        <tr><td>SEO setup</td><td>Basic</td><td>Basic</td><td>Expanded</td><td>Expanded</td></tr>
+                        <tr><td>Animations / custom features</td><td>Limited</td><td>Some</td><td>More</td><td>Scoped</td></tr>
+                    </tbody>
+                </table>
+                <p class="comparison-note">This is a general guide, not a guarantee that every listed feature is included in every quote. Final inclusions are confirmed in the project scope.</p>
+            </div>
 
-            <!-- PRICE RANGE -->
+            <h3 class="pricing-subtitle">Additional services</h3>
+            <div class="services-grid">
+                <article class="service-card"><h4>Website Redesign</h4><p class="service-price">K800 – K3,000</p><p>Refresh an existing website's layout, presentation and usability.</p></article>
+                <article class="service-card"><h4>Additional Page</h4><p class="service-price">K150 – K300</p><p>Add a page beyond the agreed package scope.</p></article>
+                <article class="service-card"><h4>Content Updates</h4><p class="service-price">K100 – K300</p><p>Small agreed text, image or information updates.</p></article>
+                <article class="service-card"><h4>Google Business Profile</h4><p class="service-price">K200 – K500</p><p>Setup or assistance with a business profile, subject to eligibility and access.</p></article>
+                <article class="service-card"><h4>Hosting Setup</h4><p class="service-price">K150 – K300</p><p>Deployment and hosting configuration assistance.</p></article>
+                <article class="service-card"><h4>Domain Registration</h4><p class="service-price">Quoted separately</p><p>Domain cost depends on the selected extension and registrar.</p></article>
+                <article class="service-card"><h4>Website Maintenance</h4><p class="service-price">K200 – K500 / month</p><p>Agreed routine updates and basic maintenance tasks.</p></article>
+            </div>
+
+            <h3 class="pricing-subtitle">Payment structure</h3>
+            <div class="payment-steps-wrap">
+                <div class="payment-steps">
+                    <div class="payment-step"><strong>40%</strong><b>Project deposit</b><p>Paid to confirm the project and begin work.</p></div>
+                    <div class="payment-step"><strong>40%</strong><b>Design approval</b><p>Paid after the agreed design direction is approved.</p></div>
+                    <div class="payment-step"><strong>20%</strong><b>Final handover</b><p>Paid after completion, before final handover.</p></div>
+                </div>
+            </div>
 
             <div class="price-range-box">
-
-                <div class="range-heading">
-
-                    <span>
-                        MIZCYR://PRICE-RANGE
-                    </span>
-
-                    <strong>
-                        K700 — K1,000
-                    </strong>
-
-                </div>
-
-
-                <div class="range-line">
-
-                    <div class="range-progress"></div>
-
-                </div>
-
-
-                <div class="range-labels">
-
-                    <span>
-                        K700
-                        <small>STRAIGHTFORWARD</small>
-                    </span>
-
-                    <span>
-                        K1,000
-                        <small>MORE COMPLEX STATIC SITE</small>
-                    </span>
-
-                </div>
-
+                <div class="range-heading"><span>MIZCYR://PROJECT-RANGE</span><strong>K700 — K20,000+</strong></div>
+                <div class="range-line"><div class="range-progress"></div></div>
+                <div class="range-labels"><span>K700 <small>STARTER WEBSITE</small></span><span>K20,000+ <small>COMPLEX CUSTOM BUILD</small></span></div>
             </div>
-
-
-            <!-- IMPORTANT NOTICE -->
 
             <div class="future-development">
-
-                <div class="future-icon">
-                    &lt;/&gt;
-                </div>
-
-
+                <div class="future-icon">&lt;/&gt;</div>
                 <div>
-
-                    <span class="future-label">
-                        DEVELOPMENT ROADMAP
-                    </span>
-
-                    <h3>
-                        BACKEND-POWERED WEBSITES
-                        <span>COMING DECEMBER</span>
-                    </h3>
-
-                    <p>
-                        Backend systems, databases, authentication,
-                        dashboards, e-commerce functionality and
-                        full web applications are not part of the
-                        current K700–K1,000 static website offer.
-                    </p>
-
-                    <p>
-                        These services are planned to become
-                        available from <strong>December 2026 onward</strong>
-                        as my backend development offering expands.
-                    </p>
-
+                    <span class="future-label">DEVELOPMENT ROADMAP</span>
+                    <h3>BACKEND-POWERED SYSTEMS <span>PLANNED FROM DECEMBER 2026</span></h3>
+                    <p>Backend systems, databases, authentication, dashboards, SaaS platforms and advanced e-commerce workflows are part of the planned expansion of my development services.</p>
+                    <p>These advanced builds are <strong>not currently available as standard services</strong>. Their estimates are indicative and will be confirmed only after technical scope and availability are assessed.</p>
                 </div>
-
             </div>
 
-
-            <!-- CURRENT SCOPE -->
-
-            <div class="scope-status">
-
-                <span class="status-dot"></span>
-
-                <span>
-                    CURRENTLY AVAILABLE:
-                    STATIC WEBSITES ONLY
-                </span>
-
+            <div class="pricing-notice">
+                <span class="code-comment">// PRICING NOTES</span>
+                <ul>
+                    <li>All prices are in Zambian Kwacha (ZMW).</li>
+                    <li>Final quotes depend on the requirements and confirmed project scope.</li>
+                    <li>Domain registration and paid hosting are separate unless explicitly included in the quote.</li>
+                    <li>Additional features, integrations or major scope changes may affect the price.</li>
+                    <li>Delivery timelines depend on project complexity, content readiness and feedback.</li>
+                </ul>
             </div>
 
-
+            <div class="scope-status"><span class="status-dot"></span><span>CURRENTLY AVAILABLE: STATIC WEBSITE PROJECTS — CONFIRM SCOPE BEFORE BOOKING</span></div>
         </div>
-
     </div>
-
-
-    <!-- CTA -->
 
     <div class="pricing-cta">
-
-        <span class="pricing-tag">
-            &lt;START_PROJECT /&gt;
-        </span>
-
-        <h3>
-            Have a website idea?
-        </h3>
-
-        <p>
-            Tell me what you need and I'll determine
-            the scope before giving you the final price.
-        </p>
-
-        <a href="#contact" class="tech-button">
-            START A PROJECT →
-        </a>
-
+        <span class="pricing-tag">&lt;START_PROJECT /&gt;</span>
+        <h3>Have a website idea?</h3>
+        <p>Tell me what you need. I'll review the requirements, confirm what's feasible and provide a clear quote before work begins.</p>
+        <a href="#contact" class="tech-button">START A PROJECT →</a>
     </div>
-
 </section>
+
 <section id="contact" class="page-section contact-section">
     
 
