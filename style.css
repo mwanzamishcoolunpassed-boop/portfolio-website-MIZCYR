@@ -4351,7 +4351,36 @@ body{
 }
 
 .payment-grid {
-    grid-template-columns: repeat(4, 1fr);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.payments-section .payment-card {
+    min-width: 0;
+    padding: 1.4rem;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.payments-section .payment-card h3 {
+    margin: 0.55rem 0;
+}
+
+.payments-section .payment-card p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.payments-section .payments-header {
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.payments-section .payments-header p {
+    line-height: 1.75;
 }
 
 .payment-label {
@@ -4419,8 +4448,8 @@ body{
    MIZCYR — PROCESS / PAYMENT TEXT VISIBILITY
    ========================================================= */
 
-.payment-section,
-.payment-section *,
+.payments-section,
+.payments-section *,
 .process-section,
 .process-section *,
 .payment-process,
@@ -4433,12 +4462,12 @@ body{
 
 /* Main text */
 
-.payment-section h1,
-.payment-section h2,
-.payment-section h3,
-.payment-section h4,
-.payment-section p,
-.payment-section li,
+.payments-section h1,
+.payments-section h2,
+.payments-section h3,
+.payments-section h4,
+.payments-section p,
+.payments-section li,
 
 .process-section h1,
 .process-section h2,
@@ -4459,8 +4488,8 @@ body{
 
 /* Section headings */
 
-.payment-section h2,
-.payment-section h3,
+.payments-section h2,
+.payments-section h3,
 .process-section h2,
 .process-section h3,
 .payment-process h2,
@@ -4471,9 +4500,9 @@ body{
 
 /* Cyan technical labels */
 
-.payment-section .section-label,
-.payment-section .process-label,
-.payment-section .step-label,
+.payments-section .section-label,
+.payments-section .process-label,
+.payments-section .step-label,
 
 .process-section .section-label,
 .process-section .process-label,
@@ -4491,7 +4520,7 @@ body{
 
 /* Body paragraphs */
 
-.payment-section p,
+.payments-section p,
 .process-section p,
 .payment-process p {
     color: #d3d8e4 !important;
@@ -4502,7 +4531,7 @@ body{
 
 /* Secondary text */
 
-.payment-section small,
+.payments-section small,
 .process-section small,
 .payment-process small {
     color: #9da8b8 !important;
@@ -4511,7 +4540,7 @@ body{
 
 /* Number indicators */
 
-.payment-section .step-number,
+.payments-section .step-number,
 .process-section .step-number,
 .payment-process .step-number {
     color: #9b3cff !important;
@@ -4525,7 +4554,7 @@ body{
 
 /* Important highlighted text */
 
-.payment-section strong,
+.payments-section strong,
 .process-section strong,
 .payment-process strong {
     color: #00b8ff !important;
@@ -4534,7 +4563,7 @@ body{
 
 /* Payment status */
 
-.payment-section .payment-status,
+.payments-section .payment-status,
 .process-section .payment-status,
 .payment-process .payment-status {
     color: #00c8ff !important;
@@ -4545,8 +4574,8 @@ body{
    MIZCYR TECH CARDS
    ========================================================= */
 
-.payment-section .process-card,
-.payment-section .payment-card,
+.payments-section .process-card,
+.payments-section .payment-card,
 .process-section .process-card,
 .process-section .payment-card,
 .payment-process .process-card,
@@ -4562,8 +4591,8 @@ body{
 
 /* Card headings */
 
-.payment-section .process-card h3,
-.payment-section .payment-card h3,
+.payments-section .process-card h3,
+.payments-section .payment-card h3,
 .process-section .process-card h3,
 .process-section .payment-card h3,
 .payment-process .process-card h3,
@@ -4574,8 +4603,8 @@ body{
 
 /* Card paragraphs */
 
-.payment-section .process-card p,
-.payment-section .payment-card p,
+.payments-section .process-card p,
+.payments-section .payment-card p,
 .process-section .process-card p,
 .process-section .payment-card p,
 .payment-process .process-card p,
